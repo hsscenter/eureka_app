@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Эврика — История чатов</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+  <!-- Отключаем кеширование HTML -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+  <meta http-equiv="Pragma"        content="no-cache"/>
+  <meta http-equiv="Expires"       content="0"/>
+
+  <!-- Inline версия/очистка кешей -->
+  <script>
+    (async () => {
+      const KEY = 'eureka_app_version';
+      try {
+        const res = await fetch('/version.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const { version } = await res.json();
+        if (localStorage.getItem(KEY) !== version) {
+          localStorage.setItem(KEY, version);
+          if (navigator.serviceWorker) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            for (const r of regs) await r.unregister();
+          }
+          if (window.caches) {
+            const names = await caches.keys();
+            for (const n of names) await caches.delete(n);
+          }
+          const params = new URLSearchParams(location.search);
+          params.set('v', version);
+          location.replace(location.pathname + '?' + params.toString());
+        }
+      } catch {}
+    })();
+  </script>
+
+  <!-- Подключаем ресурсы с версией -->
+  <link rel="stylesheet" href="style.css?v=20250614_204" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="js/router.js?v=20250614_204" defer></script>
+  <script src="js/app.js?v=20250614_204"    defer></script>
+  <script src="js/history.js?v=20250614_204" defer></script>
+</head>
+<body>
+  <div class="container">
+    <button onclick="router.navigate('index')" class="back-btn"></button>
+    <h1>История чатов</h1>
+    <div id="history-list"></div>
+    <button id="new-chat-btn">Начать новый диалог</button>
+  </div>
+  <script>
+    Telegram.WebApp.ready();
+    Telegram.WebApp.MainButton.hide();
+  </script>
+</body>
+</html>

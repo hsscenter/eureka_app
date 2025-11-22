@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Эврика — Главная</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+
+  <!-- Отключаем кеширование HTML -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+  <meta http-equiv="Pragma"        content="no-cache"/>
+  <meta http-equiv="Expires"       content="0"/>
+
+  <!-- Inline-проверка версии -->
+  <script>
+    (async () => {
+      const KEY = 'eureka_app_version';
+      try {
+        const res = await fetch('/version.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const { version } = await res.json();
+        if (localStorage.getItem(KEY) !== version) {
+          localStorage.setItem(KEY, version);
+          if (navigator.serviceWorker) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            for (const r of regs) await r.unregister();
+          }
+          if (window.caches) {
+            const names = await caches.keys();
+            for (const n of names) await caches.delete(n);
+          }
+          const p = new URLSearchParams(location.search);
+          p.set('v', version);
+          location.replace(location.pathname + '?' + p.toString());
+        }
+      } catch {}
+    })();
+  </script>
+
+  <!-- Стили и fav-иконка -->
+  <link rel="stylesheet" href="style.css?v=__BUILD_VERSION__" />
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+
+  <!-- Telegram SDK + скрипты -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="js/router.js?v=__BUILD_VERSION__" defer></script>
+  <script src="js/app.js?v=__BUILD_VERSION__"    defer></script>
+  <script src="js/index.js?v=__BUILD_VERSION__"  defer></script>
+</head>
+
+<body>
+  <!-- Внутренний слой: прокручиваемый контент -->
+  <div class="container">
+    <h1>Эврика</h1>
+
+    <!-- Картинка main.png появится автоматически через MenuAnimator -->
+
+    <p class="tagline">
+      <span class="tagline-highlight">
+        Задай любой вопрос<br>
+        по школьной программе –<br>
+        от математики до истории!
+      </span>
+      <span class="tagline-subtext" style="color:#000;">
+        Создана специалистами онлайн-школы на русском языке
+        <a href="https://www.edpalm-school.online/" class="tagline__link" style="color:#28a745;">EdPalm</a>
+      </span>
+    </p>
+  </div>
+
+  <!-- Внешний слой: фиксированная навигационная панель -->
+  <nav class="bottom-bar">
+    <!-- 1 — «Начать учиться!» -->
+    <button class="nav-btn nav-btn--main" onclick="router.navigate('history')">
+      <img src="img/chat.png" alt="Чат">
+      <span>Задай вопрос!</span>
+    </button>
+
+    <!-- 2 — «Контакты» -->
+    <button class="nav-btn" onclick="router.navigate('contacts')">
+      <img src="img/contacts.png" alt="Контакты">
+      <span>Контакты</span>
+    </button>
+
+    <!-- 3 — «Об Эврике» -->
+    <button class="nav-btn" onclick="router.navigate('about')">
+      <img src="img/about.png" alt="Об Эврике">
+      <span>Об&nbsp;Эврике</span>
+    </button>
+
+    <!-- 4 — «Школа ЭдПалм» -->
+    <button
+      class="nav-btn"
+      onclick="Telegram?.WebApp?.openLink('https://www.edpalm-school.online/')">
+      <img src="img/EdPalm.png" alt="Школа ЭдПалм">
+      <span>
+        Школа<br><span class="nowrap">EdPalm</span>
+      </span>
+    </button>
+  </nav>
+</body>
+</html>

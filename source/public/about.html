@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Эврика — Об Эврике</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <!-- Отключаем кеширование -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+  <meta http-equiv="Pragma"        content="no-cache"/>
+  <meta http-equiv="Expires"       content="0"/>
+
+  <!-- Стили и фавикон -->
+  <link rel="stylesheet" href="style.css?v=1.0.0" />
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+
+  <!-- Сторонние скрипты -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="js/router.js?v=1.0.0" defer></script>
+  <script src="js/app.js?v=1.0.0"    defer></script>
+
+  <!-- Локальные правки специально для about-page -->
+  <style>
+    /* === Фон и базовая типографика === */
+    body.about-page {
+      background: #fff;
+      color: var(--jungles);       /* тёмный текст */
+    }
+    body.about-page h1,
+    body.about-page p,
+    body.about-page li {
+      color: var(--jungles);
+    }
+
+    /* === Список правил === */
+    .about-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 32px 0 24px 0;
+    }
+    .about-list li {
+      background: rgba(0,0,0,.05);  /* светлый фон карточки */
+      border: 2px solid var(--jungles);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+    .about-list li strong      { color: var(--saffron); }    /* ключевые слова */
+    .about-list .about-example { display: block;
+      margin-top: 6px;
+      font-size: 0.9em;
+      color: var(--aqua);
+    }
+
+    /* === Заголовок === */
+    h1 { color: var(--saffron); font-size: 28px; }
+
+    /* === Подвал-слоган === */
+    .tagline {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 16px;
+      color: var(--jungles);
+    }
+    .tagline-highlight { 
+      display: block;
+      margin-bottom: 10px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--saffron);
+    }
+    .tagline-subtext { display: block; }
+  </style>
+</head>
+
+<body class="about-page">
+  <div class="container">
+    <h1>Эврика!</h1>
+
+    <ol class="about-list">
+      <li>👋 <strong>Знакомимся!</strong><br>
+          Я превращаю уроки в весёлое приключение.<span class="about-example">Пример: «Эврика, расскажи, как дышат киты!»</span></li>
+
+      <li>❓ <strong>Спроси ясно.</strong><br>
+          Чёткий вопрос — крутой ответ!<span class="about-example">Пример: «Объясни дроби на пицце»</span></li>
+
+      <li>🪄 <strong>Шаг&nbsp;за&nbsp;шагом.</strong><br>
+          Сначала общая тема, потом уточнения.<span class="about-example">Сначала: «Что такое энергия?»<br>Потом: «А чем она измеряется?»</span></li>
+
+      <li>🔍 <strong>Проверяем факты.</strong><br>
+          Я стараюсь не ошибаться, но лучше свериться с книгами и учителем.</li>
+
+      <li>🎲 <strong>Учись играя!</strong><br>
+          Проси тесты, головоломки, задачи или планы — я адаптируюсь.</li>
+    </ol>
+
+    <p class="tagline">
+      <span class="tagline-highlight">🚀 Готов к приключениям?</span>
+      <span class="tagline-subtext">Нажми «Назад» и задай свой первый вопрос!</span>
+    </p>
+
+    <!-- Кнопка «Назад» -->
+    <button class="back-btn" onclick="router.navigate('index')"></button>
+  </div>
+</body>
+</html>

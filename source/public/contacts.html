@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Эврика — Контакты</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <!-- Отключаем кеширование HTML -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+  <meta http-equiv="Pragma"        content="no-cache"/>
+  <meta http-equiv="Expires"       content="0"/>
+
+  <!-- CSS и фавикон -->
+  <link rel="stylesheet" href="style.css?v=1.0.0" />
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="js/router.js?v=1.0.0" defer></script>
+  <script src="js/app.js?v=1.0.0"    defer></script>
+
+  <!-- Локальные стили только для contacts-page -->
+  <style>
+    /* Белый фон и тёмный текст */
+    body.contacts-page {
+      background: #fff;
+      color: var(--jungles);
+    }
+    body.contacts-page h1,
+    body.contacts-page li,
+    body.contacts-page a {
+      color: var(--jungles);
+    }
+
+    /* Список контактов */
+    .contacts-list {
+      list-style: none;
+      padding: 0;
+      margin: 32px 0 24px;
+    }
+    .contacts-list li {
+      background: rgba(0, 0, 0, 0.05);   /* лёгкий светлый тон */
+      border: 2px solid var(--jungles);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+    .contacts-list li strong {
+      color: var(--saffron);
+    }
+    .contacts-list li a {
+      color: var(--aqua);
+      text-decoration: underline;
+    }
+
+    /* Слоган */
+    .tagline {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 16px;
+      color: var(--jungles);
+    }
+    .tagline-highlight {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--saffron);
+    }
+    .tagline-subtext {
+      display: block;
+    }
+  </style>
+</head>
+<body class="contacts-page">
+  <div class="container">
+    <h1>Контакты</h1>
+
+    <ul class="contacts-list">
+      <li>🌐 <strong>Edpalm&nbsp;School</strong><br>
+          Наш сайт: <a href="https://www.edpalm-school.online/">edpalm-school.online</a>
+      </li>
+      <li>💌 <strong>Написать&nbsp;письмо</strong><br>
+          Техподдержка: <a href="mailto:support@edpalm.online">support@edpalm.online</a>
+      </li>
+    </ul>
+
+    <p class="tagline">
+      <span class="tagline-highlight">🤗 Мы всегда на связи!</span>
+      <span class="tagline-subtext">Нажми «Назад», чтобы вернуться к приключениям.</span>
+    </p>
+
+    <!-- Кнопка «Назад» -->
+    <button class="back-btn" onclick="router.navigate('index')"></button>
+  </div>
+</body>
+</html>

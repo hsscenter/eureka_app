@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Чат с Эврикой</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- Полный отказ от кеша для HTML-документа -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma"        content="no-cache">
+  <meta http-equiv="Expires"       content="0">
+
+  <!-- Проверка версии бандла и автоматический сброс SW / Cache при обновлении -->
+  <script>
+    (async () => {
+      const KEY = 'eureka_app_version';
+      try {
+        const res = await fetch('/version.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const { version } = await res.json();
+        if (localStorage.getItem(KEY) !== version) {
+          localStorage.setItem(KEY, version);
+          if (navigator.serviceWorker) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            for (const r of regs) await r.unregister();
+          }
+          if (window.caches) {
+            const names = await caches.keys();
+            for (const n of names) await caches.delete(n);
+          }
+          const params = new URLSearchParams(location.search);
+          params.set('v', version);
+          location.replace(location.pathname + '?' + params.toString());
+        }
+      } catch {/* молча игнорируем ошибки сети */}
+    })();
+  </script>
+
+  <!-- Глобальные стили -->
+  <link rel="stylesheet" href="/style.css?v=20250622">
+
+  <!-- KaTeX (v0.16.8) — ЛОКАЛЬНЫЕ копии -->
+  <link  rel="stylesheet" href="/libs/katex/katex.min.css?v=20250622">
+  <script defer src="/libs/katex/katex.min.js?v=20250622"></script>
+  <script defer src="/libs/katex/mhchem.min.js?v=20250622"></script>
+  <script defer src="/libs/katex/auto-render.min.js?v=20250622"></script>
+
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Служебные скрипты -->
+  <script src="/js/viewport-fix.js?v=20250622"></script>
+  <script src="/js/router.js?v=20250622" defer></script>
+  <script src="/js/app.js?v=20250622"    defer></script>
+
+  <!-- Гарантируем отсутствие глобального скролла ДО загрузки JS -->
+  <style>
+    html,body{position:fixed;inset:0;margin:0;width:100%;height:100%;overflow:hidden!important}
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <button class="back-btn" aria-label="Назад" onclick="router.navigate('history')"></button>
+    <h1 id="chat-title">Чат</h1>
+
+    <!-- История сообщений -->
+    <div id="chat-box"></div>
+
+    <!-- Форма ввода -->
+    <form id="input-box" autocomplete="off">
+      <input id="chat-input"
+             type="text" autocomplete="off" autocorrect="off"
+             autocapitalize="off" spellcheck="false"
+             placeholder="Напишите сообщение…"
+             aria-label="Поле ввода сообщения">
+      <button id="send-btn" type="button" aria-label="Отправить"></button>
+    </form>
+
+    <!-- Дисклеймер -->
+    <p style="font-size:12px;color:#666;text-align:center;margin-top:6px;">
+      Эврика может ошибаться, но она учится на каждом диалоге.
+    </p>
+  </div>
+
+  <!-- Основная логика чата -->
+  <script src="/js/chat.js?v=20250622" defer></script>
+
+  <script>Telegram.WebApp.ready();</script>
+</body>
+</html>

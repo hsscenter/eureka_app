@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Чат с Эврикой</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- Жёсткий отказ от кеша для HTML-документа (не влияет на SW, но полезно) -->
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma"        content="no-cache">
+  <meta http-equiv="Expires"       content="0">
+
+  <!-- Глобальные стили проекта -->
+  <link rel="stylesheet" href="/style.css?v=20250622">
+
+  <!-- KaTeX (локальные копии) -->
+  <link  rel="stylesheet" href="/libs/katex/katex.min.css?v=20250622">
+  <script defer src="/libs/katex/katex.min.js?v=20250622"></script>
+  <script defer src="/libs/katex/mhchem.min.js?v=20250622"></script>
+  <script defer src="/libs/katex/auto-render.min.js?v=20250622"></script>
+
+  <!-- Служебные скрипты -->
+  <script src="/js/viewport-fix.js?v=20250622"></script>
+
+  <!-- ONE-SHOT очистка SW и кэшей без добавления '?' к URL -->
+  <script>
+    (async () => {
+      try {
+        const key = 'sw_cleared_chatapp';
+        if (!sessionStorage.getItem(key)) {
+          let hadSW = false;
+          if (navigator.serviceWorker) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            hadSW = regs.length > 0;
+            for (const r of regs) await r.unregister();
+          }
+          if (window.caches) {
+            const names = await caches.keys();
+            for (const n of names) await caches.delete(n);
+          }
+          if (hadSW) {
+            sessionStorage.setItem(key, '1');
+            // Перезагружаем ТОТ ЖЕ путь без параметров — без '?'
+            location.replace(location.pathname);
+            return;
+          }
+        }
+      } catch {}
+    })();
+  </script>
+</head>
+
+<body>
+  <div class="container">
+    <h1 id="chat-title">Чат</h1>
+
+    <!-- История сообщений -->
+    <div id="chat-box"></div>
+
+    <!-- Форма ввода (страховка от submit даже если JS не поднимется) -->
+    <form id="input-box" autocomplete="off" onsubmit="return false;">
+      <input id="chat-input"
+             type="text" autocomplete="off" autocorrect="off"
+             autocapitalize="off" spellcheck="false"
+             placeholder="Напишите сообщение…"
+             aria-label="Поле ввода сообщения">
+      <button id="send-btn" type="button" aria-label="Отправить"></button>
+    </form>
+  </div>
+
+  <!-- Основная логика чата -->
+  <script src="/js/chatApp.js?v=20250815" defer></script>
+</body>
+</html>
+
